@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>page5888 海巡助手｜蝦皮自動化留言工具</title>
+  <meta name="description" content="蝦皮賣家必備！自動化留言互動、追蹤貼文、AI 小編回覆，一鍵啟動桌面工具。" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #ee4d2d;
+      --orange-dark: #c73a1f;
+      --orange-light: #fff3f0;
+      --text: #1a1a1a;
+      --muted: #666;
+      --border: #e8e8e8;
+      --radius: 12px;
+    }
+
+    body {
+      font-family: -apple-system, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo { font-size: 1.1rem; font-weight: 700; color: var(--orange); text-decoration: none; }
+    .nav-cta {
+      background: var(--orange); color: #fff;
+      padding: 8px 20px; border-radius: 999px;
+      text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--orange-dark); }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #fff5f3 0%, #fff 60%);
+      padding: 80px 24px 60px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--orange-light); color: var(--orange);
+      font-size: 0.82rem; font-weight: 700;
+      padding: 4px 14px; border-radius: 999px; margin-bottom: 20px;
+      border: 1px solid #ffd5cc;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900; line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero p {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 560px; margin: 0 auto 36px;
+    }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--orange); color: #fff;
+      padding: 14px 36px; border-radius: 999px;
+      text-decoration: none; font-size: 1.05rem; font-weight: 700;
+      box-shadow: 0 4px 20px rgba(238,77,45,0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(238,77,45,0.4); }
+    .btn-secondary {
+      background: #fff; color: var(--text);
+      padding: 14px 36px; border-radius: 999px;
+      text-decoration: none; font-size: 1.05rem; font-weight: 600;
+      border: 2px solid var(--border);
+      transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: #bbb; }
+
+    .hero-note { margin-top: 16px; font-size: 0.82rem; color: #aaa; }
+
+    /* ── Screenshots / preview ── */
+    .preview {
+      max-width: 900px; margin: 0 auto;
+      padding: 0 24px 60px;
+      text-align: center;
+    }
+    .preview-box {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      border-radius: 16px;
+      padding: 40px 24px;
+      color: #aaa;
+      font-size: 0.9rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .preview-bar {
+      display: flex; gap: 6px; margin-bottom: 20px;
+    }
+    .preview-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+    }
+    .preview-dot:nth-child(1) { background: #ff5f57; }
+    .preview-dot:nth-child(2) { background: #ffbd2e; }
+    .preview-dot:nth-child(3) { background: #28c840; }
+    .preview-screen {
+      background: #0d1117;
+      border-radius: 8px;
+      padding: 24px;
+      text-align: left;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #58a6ff;
+      line-height: 1.8;
+    }
+    .preview-screen .green { color: #3fb950; }
+    .preview-screen .yellow { color: #d29922; }
+    .preview-screen .white { color: #e6edf3; }
+
+    /* ── Features ── */
+    .section { padding: 60px 24px; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem; font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .section-sub {
+      text-align: center; color: var(--muted);
+      margin-bottom: 48px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .feature-card:hover {
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      transform: translateY(-3px);
+    }
+    .feature-icon { font-size: 2rem; margin-bottom: 12px; }
+    .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .feature-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* ── How it works ── */
+    .steps-bg { background: #fafafa; }
+    .steps { display: flex; flex-direction: column; gap: 0; }
+    .step {
+      display: flex; gap: 24px; align-items: flex-start;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      background: var(--orange); color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem;
+    }
+    .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .step p { font-size: 0.88rem; color: var(--muted); }
+
+    /* ── Pricing ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .pricing-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+    }
+    .pricing-card.highlight {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 4px rgba(238,77,45,0.1);
+    }
+    .pricing-tag {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--orange); color: #fff;
+      font-size: 0.75rem; font-weight: 700;
+      padding: 3px 14px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pricing-name { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .pricing-price {
+      font-size: 2rem; font-weight: 900; color: var(--orange);
+      margin-bottom: 4px;
+    }
+    .pricing-price span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+    .pricing-unit { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
+    .pricing-features { list-style: none; text-align: left; font-size: 0.88rem; }
+    .pricing-features li {
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pricing-features li:last-child { border-bottom: none; }
+    .pricing-features li::before { content: "✓ "; color: var(--orange); font-weight: 700; }
+
+    /* ── FAQ ── */
+    .faq { max-width: 680px; margin: 0 auto; }
+    details {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    summary {
+      cursor: pointer; font-weight: 600;
+      list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    summary::after { content: "+"; font-size: 1.3rem; color: var(--muted); }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── CTA Bottom ── */
+    .cta-bottom {
+      background: linear-gradient(135deg, var(--orange), #ff7043);
+      color: #fff;
+      text-align: center;
+      padding: 60px 24px;
+    }
+    .cta-bottom h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 12px; }
+    .cta-bottom p { opacity: 0.9; margin-bottom: 30px; }
+    .btn-white {
+      background: #fff; color: var(--orange);
+      padding: 14px 40px; border-radius: 999px;
+      text-decoration: none; font-size: 1.05rem; font-weight: 700;
+      display: inline-block;
+      transition: transform 0.15s;
+    }
+    .btn-white:hover { transform: translateY(-2px); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 30px 24px;
+      font-size: 0.82rem; color: #bbb;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 60px 20px 40px; }
+      .hero h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <a class="nav-logo" href="#">🦐 page5888 海巡助手</a>
+  <a class="nav-cta" href="#download">立即下載</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-badge">🔥 蝦皮賣家自動化工具</div>
+  <h1>讓蝦皮流量<br><span>自動幫你衝</span></h1>
+  <p>自動搜尋高流量貼文、定時留言互動、AI 小編代你回覆，一鍵啟動，解放雙手。</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#download">⬇ 免費下載試用</a>
+    <a class="btn-secondary" href="#features">了解功能</a>
+  </div>
+  <p class="hero-note">支援 Windows 10/11 · 需要 Python 3.10+ · 註冊送 50 次免費試用</p>
+</section>
+
+<!-- Preview -->
+<div class="preview">
+  <div class="preview-box">
+    <div class="preview-bar">
+      <div class="preview-dot"></div>
+      <div class="preview-dot"></div>
+      <div class="preview-dot"></div>
+    </div>
+    <div class="preview-screen">
+      <span class="green">[SeaPatrol]</span> <span class="white">伺服器就緒，開啟視窗</span><br>
+      <span class="yellow">[搜尋]</span> <span class="white">關鍵字：增粉 → 找到 7 個容器</span><br>
+      <span class="green">[留言]</span> <span class="white">卡位等更新 ✓</span><br>
+      <span class="green">[留言]</span> <span class="white">演算法帶我來的 ✓</span><br>
+      <span class="yellow">[AI小編]</span> <span class="white">掃描新留言中…</span><br>
+      <span class="green">[回覆]</span> <span class="white">已回覆 @user123 ✓</span>
+    </div>
+  </div>
+</div>
+
+<!-- Features -->
+<section class="section" id="features">
+  <div class="section-inner">
+    <h2 class="section-title">四大核心功能</h2>
+    <p class="section-sub">從搜尋到留言，全流程自動化</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>關鍵字搜尋留言</h3>
+        <p>自動搜尋蝦皮相關關鍵字的高流量貼文，找到目標受眾再留言，精準觸及潛在買家。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>追蹤留言海巡</h3>
+        <p>持續監控指定貼文，有新互動就自動跟上留言，讓你的帳號保持活躍曝光。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✍️</div>
+        <h3>AI 小編回覆留言</h3>
+        <p>每 30 分鐘自動掃描自己貼文的新留言，依品牌口吻 AI 生成回覆，可附購買連結。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>油表用量顯示</h3>
+        <p>清楚顯示總餘額與今日使用次數，不超量、不浪費，帳號安全有保障。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="section steps-bg">
+  <div class="section-inner">
+    <h2 class="section-title">三步驟開始使用</h2>
+    <p class="section-sub">解壓縮後五分鐘內即可上手</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>下載並解壓縮</h3>
+          <p>下載 zip 檔，解壓縮到任意資料夾。不需要安裝任何軟體，但需要電腦已安裝 Python 3.10+。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>點擊 start.bat 啟動</h3>
+          <p>雙擊 <code>start.bat</code>，程式會自動安裝所需套件並開啟視窗介面。首次啟動約需 1-2 分鐘。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>登入 Google 帳號即可使用</h3>
+          <p>點擊「使用 Google 登入」，新帳號自動獲得 50 次免費試用。填入 Gemini API Key 後即可開始自動化。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="section" id="pricing">
+  <div class="section-inner">
+    <h2 class="section-title">方案與定價</h2>
+    <p class="section-sub">按次計費，用多少買多少</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-name">🆓 新手村</div>
+        <div class="pricing-price">免費</div>
+        <div class="pricing-unit">註冊即送 50 次</div>
+        <ul class="pricing-features">
+          <li>全功能體驗</li>
+          <li>Google 帳號登入</li>
+          <li>50 次操作額度</li>
+        </ul>
+      </div>
+      <div class="pricing-card highlight">
+        <div class="pricing-tag">最受歡迎</div>
+        <div class="pricing-name">🥤 入門包</div>
+        <div class="pricing-price">NT$500 <span>/ 1,000 次</span></div>
+        <div class="pricing-unit">約 0.5 元 / 次</div>
+        <ul class="pricing-features">
+          <li>全功能使用</li>
+          <li>1,000 次操作額度</li>
+          <li>額度永久有效</li>
+          <li>聯繫管理員儲值</li>
+        </ul>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-name">🧋 大杯方案</div>
+        <div class="pricing-price">NT$2000 <span>/ 6,000 次</span></div>
+        <div class="pricing-unit">約 0.33 元 / 次</div>
+        <ul class="pricing-features">
+          <li>全功能使用</li>
+          <li>6,000 次操作額度</li>
+          <li>額度永久有效</li>
+          <li>優先客服支援</li>
+        </ul>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:24px; font-size:0.85rem; color:var(--muted);">
+      儲值請聯繫管理員 · 購買後由管理員手動加值至您的帳號
+    </p>
+  </div>
+</section>
+
+<!-- Download -->
+<section class="section" id="download">
+  <div class="section-inner" style="text-align:center;">
+    <h2 class="section-title">立即下載</h2>
+    <p class="section-sub">目前版本：v1.0 · Windows 10/11 · 需要 Python 3.10+</p>
+    <a class="btn-primary" href="YOUR_GOOGLE_DRIVE_LINK_HERE" target="_blank" style="font-size:1.15rem; padding:16px 48px;">
+      ⬇ 下載 page5888海巡助手.zip
+    </a>
+    <p style="margin-top:16px; font-size:0.82rem; color:#aaa;">
+      檔案約 150 KB · 解壓縮後約 500 KB · 不含病毒（可用 VirusTotal 掃描）
+    </p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="background:#fafafa;">
+  <div class="section-inner">
+    <h2 class="section-title">常見問題</h2>
+    <p class="section-sub"></p>
+    <div class="faq">
+      <details>
+        <summary>需要安裝什麼才能使用？</summary>
+        <p>需要安裝 Python 3.10 或以上版本（免費）。雙擊 start.bat 後，程式會自動安裝其他所需套件，不需要手動操作。</p>
+      </details>
+      <details>
+        <summary>Gemini API Key 是什麼？去哪裡拿？</summary>
+        <p>Gemini 是 Google 的 AI 服務。前往 <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--orange)">Google AI Studio</a> 免費申請 API Key，填入工具設定中即可啟用 AI 回覆功能。</p>
+      </details>
+      <details>
+        <summary>支援 Mac 或 Linux 嗎？</summary>
+        <p>目前僅支援 Windows 10/11。Mac / Linux 版本規劃中。</p>
+      </details>
+      <details>
+        <summary>帳號安全嗎？會不會被蝦皮封號？</summary>
+        <p>工具使用人工模擬操作（undetected-chromedriver），並設有每日安全上限（預設 30 次）與隨機延遲，降低被偵測風險。但自動化操作仍有一定風險，建議從小量開始測試。</p>
+      </details>
+      <details>
+        <summary>怎麼儲值？</summary>
+        <p>購買方案後，請透過下方聯絡方式將您的 Google 帳號 Email 告知管理員，管理員會手動為您加值。</p>
+      </details>
+      <details>
+        <summary>額度有使用期限嗎？</summary>
+        <p>購買的額度永久有效，不會過期。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-bottom">
+  <h2>準備好讓蝦皮流量自動衝了嗎？</h2>
+  <p>現在下載，立即獲得 50 次免費體驗</p>
+  <a class="btn-white" href="#download">⬇ 免費下載</a>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 page5888 海巡助手 · 有任何問題請聯絡管理員</p>
+  <p style="margin-top:6px;">
+    <!-- 可以放 LINE / Instagram / Email 等聯絡方式 -->
+  </p>
+</footer>
+
+</body>
+</html>
